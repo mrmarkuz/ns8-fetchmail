@@ -11,12 +11,11 @@ set -e
 images=()
 # The image will be pushed to GitHub container registry
 repobase="${REPOBASE:-ghcr.io/mrmarkuz}"
-# renovate: datasource=npm packageName=corepack
-ARG COREPACK_VERSION=0.36.0
-RUN npm install -g corepack@${COREPACK_VERSION} \
-    && corepack enable
 #Create fetchmail-webapp container
 reponame="fetchmail-binary"
+# Node.js 25+ no longer ships Corepack, install it from npm
+# renovate: datasource=npm packageName=corepack
+corepack_version=0.36.0
 container=$(buildah from docker.io/library/alpine:3.24.4)
 buildah run "${container}" /bin/sh <<'EOF'
 set -e
