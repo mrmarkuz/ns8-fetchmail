@@ -38,7 +38,7 @@ container=$(buildah from scratch)
 # Reuse existing nodebuilder-fetchmail container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-fetchmail; then
     echo "Pulling NodeJS runtime..."
-    buildah from --name nodebuilder-fetchmail -v "${PWD}:/usr/src:Z" docker.io/library/node:26.13.0-slim
+    buildah from --name nodebuilder-fetchmail -v "${PWD}:/usr/src:Z" docker.io/library/node:26.14.0-slim
     buildah run nodebuilder-fetchmail sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 
