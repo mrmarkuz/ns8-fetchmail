@@ -15,7 +15,7 @@ repobase="${REPOBASE:-ghcr.io/mrmarkuz}"
 reponame="fetchmail-binary"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 container=$(buildah from docker.io/library/alpine:3.25.0)
 buildah run "${container}" /bin/sh <<'EOF'
 set -e
