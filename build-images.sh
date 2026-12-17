@@ -16,7 +16,7 @@ reponame="fetchmail-binary"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.37.0
-container=$(buildah from docker.io/library/alpine:3.25.0)
+container=$(buildah from docker.io/library/alpine:3.25.1)
 buildah run "${container}" /bin/sh <<'EOF'
 set -e
 apk add --no-cache cronie fetchmail fetchmail-openrc fetchmail-doc nano
